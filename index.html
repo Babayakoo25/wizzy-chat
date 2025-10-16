@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wizzy Firebase Auth</title>
+
+  <style>
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: Poppins, sans-serif;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4f94;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+    button {
+      width: 45%;
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #ff006e;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4f94;
+    }
+    #message {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔥 Wizzy Login System</h2>
+
+    <input id="email" type="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password" />
+
+    <div>
+      <button id="registerBtn">Register</button>
+      <button id="loginBtn">Login</button>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // 🔧 Badilisha na config yako halisi ya Firebase
+    const firebaseConfig = {
+  apiKey: "AIzaSyA-AZo4vIGZU47ChgQzPcWXs3vMOsCNdDg",
+  authDomain: "wizzy-project-a1b85.firebaseapp.com",
+  projectId: "wizzy-project-a1b85",
+  storageBucket: "wizzy-project-a1b85.firebasestorage.app",
+  messagingSenderId: "791766838521",
+  appId: "1:791766838521:web:a490c2f42106d073862cdf",
+  measurementId: "G-YKWVH5G2VF"
+};
+
+};
+
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const message = document.getElementById("message");
+    const registerBtn = document.getElementById("registerBtn");
+    const loginBtn = document.getElementById("loginBtn");
+
+    registerBtn.addEventListener("click", async () => {
+      try {
+        await createUserWithEmailAndPassword(auth, email.value, password.value);
+        message.textContent = "✅ Registration successful!";
+        message.style.color = "lightgreen";
+      } catch (error) {
+        message.textContent = "⚠️ " + error.message;
+        message.style.color = "orange";
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithEmailAndPassword(auth, email.value, password.value);
+        message.textContent = "🎉 Login successful!";
+        message.style.color = "lightgreen";
+      } catch (error) {
+        message.textContent = "⚠️ " + error.message;
+        message.style.color = "orange";
+      }
+    });
+  </script>
+</body>
+</html>
